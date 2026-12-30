@@ -8,7 +8,7 @@ class ASlime : public AMonster
 public:
 	virtual void Move() override
 	{
-		std::cout << "미끄러져서";
+		std::cout << "슬라임이";
 		ACharacter::Move();
 	}
 };
@@ -18,7 +18,7 @@ class ABoar : public AMonster
 public:
 	virtual void Move() override
 	{
-		std::cout << "달려서";
+		std::cout << "맷돼지가";
 		ACharacter::Move();
 	}
 };
@@ -28,35 +28,49 @@ class AGoblin : public AMonster
 public:
 	virtual void Move() override
 	{
-		std::cout << "걸어서";
+		std::cout << "고블린이";
 		ACharacter::Move();
 	}
 };
-
-//실행 될때 마다.
-//총 몬스터 숫자는 10마리고 비율은 임의로 바뀌어 생성되게 해주세요.
 
 int main()
 {
 	srand((unsigned int)time(nullptr));
 
+	std::cout << "몬스터의 수를 입력 : " << '\n';
+	int TotalMonsterCount;
+	std::cin >> TotalMonsterCount;
+
+	int SlimePercent = 20;
+	int BoarPercent = 20;
+	int GoblinPercent = 60;
+
+	int SlimeMinRange = 0;
+	int SlimeMaxRange = SlimePercent;
+
+	int BoarMinRange = SlimeMaxRange;
+	int BoarMaxRange = SlimeMaxRange + BoarPercent;
+
+	int GoblinMinRange = BoarMaxRange;
+	int GoblinMaxRange = 100;
+
 	std::vector<ACharacter*> Characters;
 
 	Characters.push_back(new APlayer());
 
-	for (int i = 0; i < 10; i++)
+	for (int i = 0; i < TotalMonsterCount; i++)
 	{
-		int MonsterType = rand() % 3;
+		int RandomMonsterNumber = rand() % 101;
 
-		if (MonsterType == 0)
+		if (RandomMonsterNumber >= SlimeMinRange && RandomMonsterNumber <= SlimeMaxRange)
 		{
 			Characters.push_back(new ASlime());
 		}
-		else if (MonsterType == 1)
+		else if (RandomMonsterNumber > BoarMinRange && RandomMonsterNumber <= BoarMaxRange)
 		{
 			Characters.push_back(new ABoar());
 		}
-		else
+		else if (RandomMonsterNumber > GoblinMinRange && RandomMonsterNumber <= GoblinMaxRange)
 		{
 			Characters.push_back(new AGoblin());
 		}
